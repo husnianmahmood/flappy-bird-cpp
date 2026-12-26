@@ -13,6 +13,8 @@ Game::Game()
       message_text(font, "", 32),
       title_text(font, "FLAPPY BIRD", 56),
       start_text(font, "START", 32),
+      author_text(font, "Developed by: Husnain Mahmood", 24),
+      instructor_text(font, "Instructor: Sir Hafiz Ahmed Ali", 22),
       high_score("highscore.txt"),
       state(GameState::playing)
 {
@@ -28,7 +30,11 @@ Game::Game()
     start_button.setSize({200.f, 60.f});
     start_button.setPosition({300.f, 270.f});
     start_button.setFillColor(sf::Color(240, 140, 40));
-    center_text(title_text, 150.f);
+    title_text.setOutlineColor(sf::Color(60, 40, 30));
+    title_text.setOutlineThickness(4.f);
+    center_text(title_text, 130.f);
+    center_text(author_text, 390.f);
+    center_text(instructor_text, 430.f);
     center_text(start_text, 280.f);
     state = GameState::menu;
 }
@@ -116,6 +122,8 @@ void Game::render() {
         window.draw(title_text);
         window.draw(start_button);
         window.draw(start_text);
+        window.draw(author_text);
+        window.draw(instructor_text);
     } else {
         score_text.setString(std::to_string(score.get_score()));
         center_text(score_text, 20.f);

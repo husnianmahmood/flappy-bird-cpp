@@ -19,6 +19,8 @@ private:
     sf::Text message_text;
     sf::Text title_text;
     sf::Text start_text;
+    sf::Text author_text;
+    sf::Text instructor_text;
     sf::RectangleShape start_button;
 
     std::unique_ptr<Bird> bird;
