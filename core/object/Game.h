@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <memory>
 
 #include "Bird.h"
@@ -30,10 +31,17 @@ private:
     HighScore high_score;
     GameState state;
 
+    sf::SoundBuffer start_buffer;
+    sf::SoundBuffer end_buffer;
+    sf::Sound start_sound;
+    sf::Sound end_sound;
+    sf::Music music;
+
     void process_events();
     void update(float delta_time);
     void render();
     void restart();
+    void start_game();
     void end_game();
     void center_text(sf::Text& text, float y);
 

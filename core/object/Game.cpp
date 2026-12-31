@@ -16,7 +16,12 @@ Game::Game()
       author_text(font, "Developed by: Husnain Mahmood", 24),
       instructor_text(font, "Instructor: Sir Hafiz Ahmed Ali", 22),
       high_score("highscore.txt"),
-      state(GameState::playing)
+      state(GameState::playing),
+      start_buffer("start.wav"),
+      end_buffer("end.wav"),
+      start_sound(start_buffer),
+      end_sound(end_buffer),
+      music("music.wav")
 {
     window.setFramerateLimit(60);
 
@@ -37,6 +42,8 @@ Game::Game()
     center_text(instructor_text, 430.f);
     center_text(start_text, 280.f);
     state = GameState::menu;
+    music.setLooping(true);
+    music.setVolume(15.f);
 }
 
 void Game::restart() {
@@ -45,6 +52,12 @@ void Game::restart() {
     pipes = std::make_unique<PipeManager>(200.f, 160.f, 550.f, 300.f);
     score.reset();
     state = GameState::playing;
+}
+
+void Game::start_game() {
+    state = GameState::playing;
+    start_sound.play();
+    music.play();
 }
 
 void Game::run() {
@@ -65,11 +78,11 @@ void Game::process_events() {
 
         if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Enter && state == GameState::menu)
-                state = GameState::playing;
+                start_game();
             else if (key->code == sf::Keyboard::Key::Space && state == GameState::playing)
                 bird->jump();
             else if (key->code == sf::Keyboard::Key::R && state == GameState::game_over)
-                restart();
+                { restart(); start_game(); }
         }
 
         if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>()) {
@@ -77,7 +90,7 @@ void Game::process_events() {
             if (state == GameState::menu
                 && click->button == sf::Mouse::Button::Left
                 && start_button.getGlobalBounds().contains(point))
-                state = GameState::playing;
+                start_game();
         }
     }
 }
@@ -96,6 +109,8 @@ void Game::update(float delta_time) {
 
 void Game::end_game() {
     state = GameState::game_over;
+    music.stop();
+    end_sound.play();
 
     if (high_score.submit(score.get_score())) {
         try {
