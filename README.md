@@ -24,7 +24,7 @@
 
 This is a 3rd semester university project at Superior University, Lahore, for Object-Oriented Programming, supervised by **Sir Hafiz Ahmed**. The player keeps a bird in the air, flies it through the gaps between pipes and scores one point for each pipe pair passed.
 
-![Gameplay](screenshot.png)
+![Gameplay](flappy_bird_ss.png)
 
 ## ✨ Features
 
