@@ -2,3 +2,7 @@
 *.o
 highscore.txt
 complete_file_txt/
+
+FlappyBird-v1.0/
+playable_stage/
+*.zip
