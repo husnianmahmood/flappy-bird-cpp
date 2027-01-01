@@ -35,6 +35,7 @@ This is a 3rd semester university project at Superior University, Lahore, for Ob
 - Collision detection with pipes, ground and the top of the screen
 - Score counter and a high score saved to a file
 - Error handling for a missing or damaged high score file
+- Background music and sound effects for start and game over
 - Restart after game over
 
 ## 🎮 Controls
@@ -110,10 +111,9 @@ pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-sfml
 
 3. In PowerShell, clone, compile and run:
 
-```powershell
-git clone https://github.com/husnianmahmood/flappy-bird-cpp.git
+```git clone https://github.com/husnianmahmood/flappy-bird-cpp.git
 cd flappy-bird-cpp/core/object
-g++ -std=c++17 *.cpp -o flappy.exe -lsfml-graphics -lsfml-window -lsfml-system
+g++ -std=c++17 *.cpp -o flappy.exe -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-system
 .\flappy.exe
 ```
 
